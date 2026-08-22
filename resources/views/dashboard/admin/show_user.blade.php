@@ -874,21 +874,40 @@ function declineDeposit(depositId, btn) {
       'Accept': 'application/json'
     }
   })
-  .then(res => res.json())
-  .then(data => {
-    if (data.success) {
-      toastr.warning(data.message);
-      document.querySelector(`#deposit-row-${depositId} .deposit-status`).innerHTML =
-        `<span class="badge badge-pending" style="background-color:#ef4444">Declined</span>`;
-      document.querySelector(`#deposit-row-${depositId} .deposit-action`).innerHTML = '-';
+  .then(async res => {
+    let data;
+    try {
+      data = await res.json();
+    } catch (e) {
+      data = null;
+    }
+
+    if (res.status === 419) {
+      toastr.error('Session expired. Please refresh the page and try again.');
+      btn.disabled = false;
+      btn.innerText = 'Decline';
+      return;
+    }
+
+    if (res.ok && data && data.success) {
+      toastr.info(data.message || 'Deposit declined.');
+      const statusEl = document.querySelector(`#deposit-row-${depositId} .deposit-status`);
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="badge badge-pending" style="background-color:#ef4444">Declined</span>`;
+      }
+      const actionEl = document.querySelector(`#deposit-row-${depositId} .deposit-action`);
+      if (actionEl) {
+        actionEl.innerHTML = '-';
+      }
     } else {
-      toastr.error(data.message);
+      const errMsg = (data && data.message) ? data.message : `Failed to decline deposit (${res.status} ${res.statusText}).`;
+      toastr.error(errMsg);
       btn.disabled = false;
       btn.innerText = 'Decline';
     }
   })
   .catch(() => {
-    toastr.error('Something went wrong.');
+    toastr.error('Network error. Please try again.');
     btn.disabled = false;
     btn.innerText = 'Decline';
   });

@@ -342,31 +342,52 @@ function declineDeposit(button) {
   loading.classList.remove('d-none');
   button.disabled = true;
 
+  const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+  const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
+
   fetch(url, {
     method: 'POST',
     headers: {
-      'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+      'X-CSRF-TOKEN': csrfToken,
       'Accept': 'application/json'
     }
   })
-  .then(res => res.json())
-  .then(data => {
-    if (data.success) {
+  .then(async res => {
+    let data;
+    try {
+      data = await res.json();
+    } catch (e) {
+      data = null;
+    }
+
+    if (res.status === 419) {
+      toastr.error('Session expired. Please refresh the page and try again.');
+      resetBtn();
+      return;
+    }
+
+    if (res.ok && data && data.success) {
       const status = document.getElementById(`status-${id}`);
-      status.textContent = 'Declined';
-      status.classList.remove('badge-pending', 'badge-approved');
-      status.classList.add('badge-declined'); // ✅ Use correct class name
+      if (status) {
+        status.textContent = 'Declined';
+        status.classList.remove('badge-pending', 'badge-approved');
+        status.classList.add('badge-declined');
+      }
 
       // Remove both buttons after action
-      button.closest('.d-flex').remove();
+      const btnContainer = button.closest('.d-flex');
+      if (btnContainer) {
+        btnContainer.remove();
+      }
       toastr.info(data.message || 'Deposit declined.');
     } else {
-      toastr.error(data.message || 'Something went wrong.');
+      const errMsg = (data && data.message) ? data.message : `Failed to decline deposit (${res.status} ${res.statusText}).`;
+      toastr.error(errMsg);
       resetBtn();
     }
   })
   .catch(() => {
-    toastr.error('Network error.');
+    toastr.error('Network error. Please try again.');
     resetBtn();
   });
 

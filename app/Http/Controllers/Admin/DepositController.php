@@ -11,13 +11,20 @@ class DepositController extends Controller
     public function decline($id)
     {
         try {
-            $deposit = Deposit::findOrFail($id);
+            $deposit = Deposit::find($id);
 
-            if ($deposit->status !== 'pending') {
+            if (!$deposit) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'This deposit has already been processed.'
-                ]);
+                    'message' => 'Deposit record not found.'
+                ], 404);
+            }
+
+            if (strtolower($deposit->status) !== 'pending') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'This deposit has already been processed (' . ucfirst($deposit->status) . ').'
+                ], 400);
             }
 
             $deposit->update(['status' => 'declined']);
@@ -27,13 +34,16 @@ class DepositController extends Controller
                 'message' => 'Deposit declined successfully.'
             ]);
 
-        } catch (\Exception $e) {
-            Log::error('Deposit decline error: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Deposit decline error: ' . $e->getMessage(), [
+                'deposit_id' => $id,
+                'trace' => $e->getTraceAsString(),
+            ]);
 
             return response()->json([
                 'success' => false,
-                'message' => 'Something went wrong. Please try again.'
-            ]);
+                'message' => 'An error occurred while declining the deposit: ' . $e->getMessage()
+            ], 500);
         }
     }
 }

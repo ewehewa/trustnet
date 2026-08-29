@@ -32,8 +32,7 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
-            "app/Helpers/TradeHelper.php",
-            "app/Helpers/CurrencyHelper.php"
+            "app/Helpers/TradeHelper.php"
         ]
     },
     "autoload-dev": {

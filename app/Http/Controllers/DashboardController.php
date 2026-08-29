@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CurrencyService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class DashboardController extends Controller
@@ -44,11 +46,24 @@ class DashboardController extends Controller
     }
 
 
-    public function showProfile()
+    public function showProfile(CurrencyService $currencyService)
     {
-        return view('dashboard.user.profile');
+        return view('dashboard.user.profile', [
+            'currencies' => $currencyService->supportedCurrencies(),
+        ]);
     }
-    
+
+    public function updateCurrency(Request $request, CurrencyService $currencyService)
+    {
+        $request->validate([
+            'preferred_currency' => ['required', 'string', 'size:3', Rule::in($currencyService->supportedCurrencies())],
+        ]);
+
+        Auth::user()->update(['preferred_currency' => strtoupper($request->preferred_currency)]);
+
+        return response()->json(['success' => true, 'message' => 'Display currency updated successfully.']);
+    }
+
     public function updateProfile(Request $request)
     {
         $request->validate([

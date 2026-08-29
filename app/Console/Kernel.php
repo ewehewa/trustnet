@@ -15,6 +15,7 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         // Register your command class here
         \App\Console\Commands\CloseExpiredTrades::class,
+        \App\Console\Commands\RefreshExchangeRates::class,
     ];
 
     /**
@@ -24,6 +25,9 @@ class Kernel extends ConsoleKernel
     {
         // Run the expired trades command every minute
         $schedule->command('trades:close-expired')->everyMinute();
+
+        // Refresh cached USD exchange rates once a day
+        $schedule->command('currency:refresh-rates')->daily();
     }
 
     /**

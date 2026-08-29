@@ -15,7 +15,7 @@
         <!-- Portfolio -->
         <div class="portfolio-section mb-4">
           <div class="portfolio-label">MY BALANCE</div>
-          <div class="portfolio-value">${{ number_format($user->balance, 2) }}</div>
+          <div class="portfolio-value">{{ money($user->balance) }}</div>
 
           <!-- Live Stock Ticker -->
           <div class="tradingview-widget-container mb-3">
@@ -66,7 +66,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">TOTAL DEPOSIT</div>
-                <div class="stat-value">${{ number_format($user->deposits->sum('amount'), 2) }}</div>
+                <div class="stat-value">{{ money($user->deposits->sum('amount')) }}</div>
               </div>
               <div class="stat-icon bg-cyan">
                 <i class="fas fa-dollar-sign"></i>
@@ -77,7 +77,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">TOTAL PROFIT</div>
-                <div class="stat-value">${{ number_format($user->profits->sum('amount'), 2) }}</div>
+                <div class="stat-value">{{ money($user->profits->sum('amount')) }}</div>
               </div>
               <div class="stat-icon bg-green">
                 <i class="fas fa-chart-line"></i>
@@ -88,7 +88,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">BONUS</div>
-                <div class="stat-value">${{ number_format($totalBonus, 2) }}</div>
+                <div class="stat-value">{{ money($totalBonus) }}</div>
               </div>
               <div class="stat-icon bg-orange">
                 <i class="fas fa-gift"></i>
@@ -99,7 +99,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">WITHDRAWALS</div>
-                <div class="stat-value">${{ number_format($user->withdrawals->sum('amount'), 2) }}</div>
+                <div class="stat-value">{{ money($user->withdrawals->sum('amount')) }}</div>
               </div>
               <div class="stat-icon bg-red">
                 <i class="fas fa-arrow-down"></i>
@@ -187,7 +187,7 @@
           <span class="live-indicator"></span>
         </h3>
         <span class="balance-text">
-          Balance: <strong class="text-success">${{ number_format($user->balance, 2) }}</strong>
+          Balance: <strong class="text-success">{{ money($user->balance) }}</strong>
         </span>
       </div>
 

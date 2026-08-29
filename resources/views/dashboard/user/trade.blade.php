@@ -7,7 +7,7 @@
         <span class="live-indicator"></span>
       </h3>
       <span class="balance-text">
-        Balance: <strong class="text-success">${{ number_format($user->balance, 2) }}</strong>
+        Balance: <strong class="text-success">{{ money($user->balance) }}</strong>
       </span>
     </div>
 
@@ -136,7 +136,7 @@
                                               {{ strtoupper($trade->trade_type) }}
                                           </span>
                                       </td>
-                                      <td>${{ number_format($trade->amount, 2) }}</td>
+                                      <td>{{ money($trade->amount) }}</td>
                                       <td>{{ $trade->leverage }}</td>
                                       <td>{{ $trade->expires_at->diffForHumans() }}</td>
                                       <td><span class="badge bg-warning">Running</span></td>
@@ -174,12 +174,12 @@
                   {{ strtoupper($trade->trade_type) }}
               </span>
           </td>
-          <td>${{ number_format($trade->amount, 2) }}</td>
+          <td>{{ money($trade->amount) }}</td>
           <td>{{ $trade->leverage }}</td>
           <td>
               @if($trade->profit_loss !== null)
                   <span class="badge {{ $trade->profit_loss >= 0 ? 'bg-success' : 'bg-danger' }}">
-                      {{ $trade->profit_loss >= 0 ? '+' : '' }}${{ number_format($trade->profit_loss, 2) }}
+                      {{ $trade->profit_loss >= 0 ? '+' : '' }}{{ money($trade->profit_loss) }}
                   </span>
               @else
                   <span class="badge bg-secondary">N/A</span>

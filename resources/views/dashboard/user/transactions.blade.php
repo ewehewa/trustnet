@@ -23,7 +23,7 @@
           <tbody>
             @forelse (Auth::user()->deposits as $deposit)
               <tr>
-                <td>${{ number_format($deposit->amount, 2) }}</td>
+                <td>{{ money($deposit->amount) }}</td>
                 <td>{{ strtoupper($deposit->payment_mode) }}</td>
                 <td>
                   <span class="status-badge {{ $deposit->status ?? 'pending' }}">
@@ -56,7 +56,7 @@
           <tbody>
             @forelse (Auth::user()->withdrawals as $withdrawal)
               <tr>
-                <td>${{ number_format($withdrawal->amount, 2) }}</td>
+                <td>{{ money($withdrawal->amount) }}</td>
                 <td>{{ strtoupper($withdrawal->receiving_mode) }}</td>
                 <td>{{ $withdrawal->address }}</td>
                 <td>

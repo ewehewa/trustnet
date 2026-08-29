@@ -44,7 +44,7 @@
                 </p>
                 <p class="price-value fw-bold mb-3">
                   <i class="fas fa-dollar-sign me-1"></i>
-                  {{ number_format($sub->signal->price, 2) }}
+                  {{ money($sub->signal->price) }}
                 </p>
               </div>
 

@@ -39,6 +39,24 @@
           </form>
         </div>
 
+        <!-- Preferences -->
+        <div class="content-card mb-4">
+          <h3>Preferences</h3>
+          <form id="currencyForm">
+            @csrf
+            <div class="form-group mb-3">
+              <label class="form-label">Display Currency</label>
+              <select class="form-select" id="preferred_currency">
+                @foreach ($currencies as $code)
+                  <option value="{{ $code }}" {{ auth()->user()->preferred_currency === $code ? 'selected' : '' }}>{{ $code }}</option>
+                @endforeach
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary mt-2">Save Preference</button>
+          </form>
+        </div>
+
         <!-- Change Password -->
         <div class="content-card">
           <h3>Change Password</h3>
@@ -74,6 +92,9 @@
   const passwordForm = document.getElementById('passwordForm');
   const passwordBtn = passwordForm.querySelector('button[type="submit"]');
 
+  const currencyForm = document.getElementById('currencyForm');
+  const currencyBtn = currencyForm.querySelector('button[type="submit"]');
+
   function setButtonLoading(button, isLoading) {
     if (isLoading) {
       button.disabled = true;
@@ -81,6 +102,8 @@
     } else {
       if (button === profileBtn) {
         button.innerHTML = 'Update Profile';
+      } else if (button === currencyBtn) {
+        button.innerHTML = 'Save Preference';
       } else {
         button.innerHTML = 'Change Password';
       }
@@ -117,6 +140,35 @@
       toastr.error('Something went wrong.');
     } finally {
       setButtonLoading(profileBtn, false);
+    }
+  });
+
+  currencyForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    setButtonLoading(currencyBtn, true);
+
+    const preferred_currency = document.getElementById('preferred_currency').value;
+
+    try {
+      const response = await fetch("{{ route('user.update.currency') }}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ preferred_currency })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        toastr.success(data.message || 'Display currency updated successfully.');
+      } else {
+        toastr.error(data.message || 'Failed to update display currency.');
+      }
+    } catch (err) {
+      toastr.error('Something went wrong.');
+    } finally {
+      setButtonLoading(currencyBtn, false);
     }
   });
 

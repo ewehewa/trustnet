@@ -36,7 +36,7 @@
                 <h4 class="fw-bold mb-1">{{ $signal->name }}</h4>
 
                 <p class="price-label mt-2 mb-1">Price</p>
-                <p class="price-value fw-bold mb-3">${{ number_format($signal->price, 2) }}</p>
+                <p class="price-value fw-bold mb-3">{{ money($signal->price) }}</p>
               </div>
 
               <!-- Description blocks -->

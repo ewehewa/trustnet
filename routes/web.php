@@ -64,6 +64,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/user/profile', [DashboardController::class, 'showProfile'])->name('show.profile');
     Route::post('/update-profile', [DashboardController::class, 'updateProfile'])->name('user.update.profile');
     Route::post('/update-password', [DashboardController::class, 'updatePassword'])->name('user.update.password');
+    Route::post('/update-currency', [DashboardController::class, 'updateCurrency'])->name('user.update.currency');
 
     Route::get('/user/deposit', [DepositController::class, 'showDepositForm'])->name('show.deposit');
     Route::post('/user/deposit', [DepositController::class, 'createDeposit'])->name('deposit');

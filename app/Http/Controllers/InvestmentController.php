@@ -48,7 +48,7 @@ class InvestmentController extends Controller
             if ($amount < $plan->min_amount || $amount > $plan->max_amount) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Investment amount must be between $' . number_format($plan->min_amount) . ' and $' . number_format($plan->max_amount),
+                    'message' => 'Investment amount must be between ' . money($plan->min_amount) . ' and ' . money($plan->max_amount),
                 ], 422);
             }
 

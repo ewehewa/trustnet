@@ -9,7 +9,7 @@
 
             <span class="balance-text">
                 Balance:
-                <strong class="text-success">${{ number_format($user->balance, 2) }}</strong>
+                <strong class="text-success">{{ money($user->balance) }}</strong>
             </span>
         </div>
 

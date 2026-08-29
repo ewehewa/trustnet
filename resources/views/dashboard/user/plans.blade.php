@@ -11,8 +11,8 @@
             <div class="plan-return" style="font-size: 18px;">{{ $plan->roi }}%</div>
             <p style="color: #9ca3af; margin-bottom: 20px; font-size: 14px;">Daily Returns</p>
             <ul class="plan-features" style="list-style: none; padding: 0; font-size: 15px;">
-              <li>Minimum: ${{ number_format($plan->min_amount) }}</li>
-              <li>Maximum: ${{ number_format($plan->max_amount) }}</li>
+              <li>Minimum: {{ money($plan->min_amount) }}</li>
+              <li>Maximum: {{ money($plan->max_amount) }}</li>
               <li>Duration: {{ $plan->duration }} days</li>
             </ul>
 

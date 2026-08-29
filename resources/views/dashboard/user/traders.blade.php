@@ -43,7 +43,7 @@
                 <div class="col-6"><i class="fas fa-percent text-info me-1"></i> Profit Share: <strong>{{ $trader->profit_share }}%</strong></div>
                 <div class="col-6"><i class="fas fa-bullseye text-warning me-1"></i> Win Rate: <strong>{{ $trader->win_rate }}%</strong></div>
                 <div class="col-6"><i class="fas fa-users text-light me-1"></i> Followers: <strong>{{ $trader->followers }}</strong></div>
-                <div class="col-12"><i class="fas fa-dollar-sign text-success me-1"></i> Total Profit: <strong>${{ number_format($trader->total_profit, 2) }}</strong></div>
+                <div class="col-12"><i class="fas fa-dollar-sign text-success me-1"></i> Total Profit: <strong>{{ money($trader->total_profit) }}</strong></div>
               </div>
 
               <!-- Copy Button -->

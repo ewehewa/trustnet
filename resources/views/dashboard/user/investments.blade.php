@@ -31,7 +31,7 @@
               </div>
               <p style="color: #9ca3af; margin-bottom: 20px; font-size: 14px;">Daily Returns</p>
               <ul class="plan-features" style="list-style: none; padding: 0; font-size: 15px;">
-                <li>Invested: ${{ number_format($investment->amount) }}</li>
+                <li>Invested: {{ money($investment->amount) }}</li>
                 <li>Duration: {{ $investment->plan->duration }} days</li>
               </ul>
               <div style="margin-top: 15px; font-size: 13px; color: #9ca3af;">

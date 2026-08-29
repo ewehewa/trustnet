@@ -66,7 +66,7 @@
                 <div class="deposit-summary">
                     <div class="deposit-total">
                         <div class="deposit-total-label">TOTAL DEPOSIT</div>
-                        <div class="deposit-total-value fs-5" id="totalDeposit">{{ money($totalDeposit) }}</div>
+                        <div class="deposit-total-value fs-5" id="totalDeposit">{!! balance_money($totalDeposit) !!}</div>
                     </div>
 
                     <div style="text-align: center; margin-top: 20px;">

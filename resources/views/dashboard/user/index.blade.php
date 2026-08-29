@@ -66,7 +66,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">TOTAL DEPOSIT</div>
-                <div class="stat-value">{{ money($user->deposits->sum('amount')) }}</div>
+                <div class="stat-value">{!! balance_money($user->deposits->sum('amount')) !!}</div>
               </div>
               <div class="stat-icon bg-cyan">
                 <i class="fas fa-dollar-sign"></i>
@@ -77,7 +77,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">TOTAL PROFIT</div>
-                <div class="stat-value">{{ money($user->profits->sum('amount')) }}</div>
+                <div class="stat-value">{!! balance_money($user->profits->sum('amount')) !!}</div>
               </div>
               <div class="stat-icon bg-green">
                 <i class="fas fa-chart-line"></i>
@@ -88,7 +88,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">BONUS</div>
-                <div class="stat-value">{{ money($totalBonus) }}</div>
+                <div class="stat-value">{!! balance_money($totalBonus) !!}</div>
               </div>
               <div class="stat-icon bg-orange">
                 <i class="fas fa-gift"></i>
@@ -99,7 +99,7 @@
             <div class="stat-card">
               <div class="stat-content">
                 <div class="stat-label">WITHDRAWALS</div>
-                <div class="stat-value">{{ money($user->withdrawals->sum('amount')) }}</div>
+                <div class="stat-value">{!! balance_money($user->withdrawals->sum('amount')) !!}</div>
               </div>
               <div class="stat-icon bg-red">
                 <i class="fas fa-arrow-down"></i>

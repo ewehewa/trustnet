@@ -8,7 +8,7 @@
                     <div style="background: #1a1d29; border: 1px solid #374151; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
                         <div style="color: #9ca3af; font-size: 12px; margin-bottom: 8px;">AVAILABLE BALANCE</div>
                         <div style="color: #ffffff; font-size: 24px; font-weight: 700;">
-                            {{ money($user->balance ?? 0) }}
+                            {{ balance_money($user->balance ?? 0) }}
                         </div>
                     </div>
 

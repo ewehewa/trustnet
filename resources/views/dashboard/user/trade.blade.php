@@ -7,7 +7,7 @@
         <span class="live-indicator"></span>
       </h3>
       <span class="balance-text">
-        Balance: <strong class="text-success">{{ balance_money($user->balance) }}</strong>
+        Balance: <strong class="text-success">{!! balance_money($user->balance) !!}</strong>
       </span>
     </div>
 

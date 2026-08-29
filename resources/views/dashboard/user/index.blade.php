@@ -15,7 +15,7 @@
         <!-- Portfolio -->
         <div class="portfolio-section mb-4">
           <div class="portfolio-label">MY BALANCE</div>
-          <div class="portfolio-value">{{ balance_money($user->balance) }}</div>
+          <div class="portfolio-value">{!! balance_money($user->balance) !!}</div>
 
           <!-- Live Stock Ticker -->
           <div class="tradingview-widget-container mb-3">
@@ -187,7 +187,7 @@
           <span class="live-indicator"></span>
         </h3>
         <span class="balance-text">
-          Balance: <strong class="text-success">{{ balance_money($user->balance) }}</strong>
+          Balance: <strong class="text-success">{!! balance_money($user->balance) !!}</strong>
         </span>
       </div>
 

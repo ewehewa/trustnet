@@ -18,6 +18,6 @@ if (! function_exists('balance_money')) {
             return $formatted;
         }
 
-        return $formatted . ' (≈ $' . number_format($usdAmount, 2) . ' USD)';
+        return $formatted . ' <span style="font-size:0.4em; font-weight:400; opacity:0.6; white-space:nowrap;">(≈ $' . number_format($usdAmount, 2) . ' USD)</span>';
     }
 }

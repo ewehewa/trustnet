@@ -2,9 +2,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\DepositDeclinedMail;
 use App\Models\Deposit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class DepositController extends Controller
 {
@@ -28,6 +30,12 @@ class DepositController extends Controller
             }
 
             $deposit->update(['status' => 'declined']);
+
+            try {
+                Mail::to($deposit->user->email)->send(new DepositDeclinedMail($deposit));
+            } catch (\Throwable $e) {
+                Log::warning('Failed to send deposit declined email: ' . $e->getMessage(), ['deposit_id' => $id]);
+            }
 
             return response()->json([
                 'success' => true,

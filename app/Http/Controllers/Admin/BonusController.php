@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\BonusAddedMail;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class BonusController extends Controller
 {
@@ -24,6 +27,12 @@ class BonusController extends Controller
             // increment balance
             $user->increment('balance', $amount);
         });
+
+        try {
+            Mail::to($user->email)->send(new BonusAddedMail($user, $amount));
+        } catch (\Throwable $e) {
+            Log::warning('Failed to send bonus added email: ' . $e->getMessage(), ['user_id' => $user->id]);
+        }
 
         return response()->json([
             'status' => 'success',

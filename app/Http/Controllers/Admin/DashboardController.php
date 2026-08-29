@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Mail\AdminToUserMail;
+use App\Mail\BalanceCreditedMail;
 use App\Mail\DepositApprovedMail;
 use App\Mail\OtpGeneratedMail;
+use App\Mail\ProfitToppedUpMail;
 use App\Models\Deposit;
 use App\Models\Investment;
 use App\Models\Profit;
@@ -15,6 +17,7 @@ use App\Models\Withdrawal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class DashboardController extends Controller
@@ -147,6 +150,12 @@ class DashboardController extends Controller
         ]);
 
         $user->increment('balance', $amount);
+
+        try {
+            Mail::to($user->email)->send(new ProfitToppedUpMail($user, $amount));
+        } catch (\Throwable $e) {
+            Log::warning('Failed to send profit topup email: ' . $e->getMessage(), ['user_id' => $user->id]);
+        }
 
         return response()->json([
             'success' => true,
@@ -294,6 +303,12 @@ class DashboardController extends Controller
             } else {
                 $user->increment('balance', $amount);
                 $message = 'User balance added successfully.';
+
+                try {
+                    Mail::to($user->email)->send(new BalanceCreditedMail($user, $amount));
+                } catch (\Throwable $e) {
+                    Log::warning('Failed to send balance credited email: ' . $e->getMessage(), ['user_id' => $user->id]);
+                }
             }
 
             DB::commit();

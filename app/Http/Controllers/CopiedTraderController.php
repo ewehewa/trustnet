@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\TraderCopiedMail;
 use App\Models\CopiedTrader;
+use App\Models\Trader;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class CopiedTraderController extends Controller
 {
@@ -36,10 +40,18 @@ class CopiedTraderController extends Controller
             ], 400);
         }
 
+        $trader = Trader::findOrFail($request->trader_id);
+
         CopiedTrader::create([
             'user_id'   => $user->id,
-            'trader_id' => $request->trader_id,
+            'trader_id' => $trader->id,
         ]);
+
+        try {
+            Mail::to($user->email)->send(new TraderCopiedMail($user, $trader));
+        } catch (\Throwable $e) {
+            Log::warning('Failed to send trader copied email: ' . $e->getMessage(), ['user_id' => $user->id, 'trader_id' => $trader->id]);
+        }
 
         return response()->json([
             'success' => true,

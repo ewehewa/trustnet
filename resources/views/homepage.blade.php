@@ -25,7 +25,7 @@
                             </div>
 
                             <p class="banner__content-moto text-whitex">
-                                TrustNetX, a global leader in hashpower, uses cutting-edge technology to optimise
+                                NetrustX, a global leader in hashpower, uses cutting-edge technology to optimise
                                 mining operations, ensuring reliable, cost-effective, and profitable returns.
                                 <br><span style="color: #673de6;">Join us and leverage the power of our hashpower to easily
                                 enhance your mining revenue.</span>
@@ -425,7 +425,7 @@
                                                 <div class="feature__item-inner">
                                                     <div class="feature__item-content">
                                                         <h6>
-                                                            TrustNetX Bot
+                                                            NetrustX Bot
                                                         </h6>
                                                     </div>
                                                 </div>
@@ -438,7 +438,7 @@
                                                 <div class="feature__item-inner">
                                                     <div class="feature__item-content">
                                                         <h6>
-                                                            TrustNetX Go
+                                                            NetrustX Go
                                                         </h6>
                                                     </div>
                                                 </div>
@@ -1061,7 +1061,7 @@
     <div style="display:none" id="once-popup">
         <div class="inner">
             <div id="popup-close">×</div>
-            <h6>Hello there, Welcome to TrustNetX </h6>
+            <h6>Hello there, Welcome to NetrustX </h6>
         </div>
     </div>
     <!-- END SHOWN MODAL -->

@@ -17,7 +17,7 @@ class AdminSeeder extends Seeder
         Admin::updateOrCreate(
             [
                 'name' => 'Admin',
-                'email' => 'support@trustnetx.com',
+                'email' => 'support@netrustx.com',
                 'password' => Hash::make('password'),
             ]
         );

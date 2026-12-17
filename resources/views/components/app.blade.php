@@ -4,28 +4,30 @@
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 
 <head>
-    <title>The Trading and Investment Specialist |TrustNetX</title>
+    <title>The Trading and Investment Specialist |NetrustX</title>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Sites meta Data -->
-    <meta name="application-name" content="TrustNetX" />
+    <meta name="application-name" content="NetrustX" />
     <meta name="author" content="endycode" />
-    <meta name="keywords" content="TrustNetX, Crypto, Forex, Indices, and Stocks Trading Business" />
+    <meta name="keywords" content="NetrustX, Crypto, Forex, Indices, and Stocks Trading Business" />
     <meta name="description"
-        content="Welcome to TrustNetX,TrustNetX is a fully licensed and regulated online with an online trading platform that empowers you to invest across global financial markets.">
+        content="Welcome to NetrustX,NetrustX is a fully licensed and regulated online with an online trading platform that empowers you to invest across global financial markets.">
     <meta name="robots" content="index, follow">
     <!-- OG meta data -->
 
-    <meta property="og:site_name" content="TrustNetX" />
+    <meta property="og:site_name" content="NetrustX" />
 
     <meta property="og:description"
-        content="Welcome to TrustNetX,TrustNetX is a fully licensed and regulated online with an online trading platform that empowers you to invest across global financial markets." />
+        content="Welcome to NetrustX,NetrustX is a fully licensed and regulated online with an online trading platform that empowers you to invest across global financial markets." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="{{ asset('assets/img/favicon.jpg') }}" />
+    <meta property="og:image" content="{{ asset('assets/img/og-image.png') }}" />
 
-    <link rel="shortcut icon" href="{{ asset('assets/img/favicon.jpg') }}" type="image/x-icon" />
+    <link rel="icon" href="{{ asset('assets/img/logo-icon.svg') }}" type="image/svg+xml" />
+    <link rel="icon" href="{{ asset('assets/img/favicon.png') }}" type="image/png" />
+    <link rel="apple-touch-icon" href="{{ asset('assets/img/favicon.png') }}" />
 
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/css/aos.css" />
@@ -179,7 +181,7 @@
         }
 
         .header-wrapper .logo a img {
-            max-height: 40px;
+            max-height: 48px;
         }
 
         h1,
@@ -227,7 +229,7 @@ window.smartsupp||(function(d) {
                 <div class="header-wrapper">
                     <div class="logo">
                         <a href="{{ url("/") }}">
-                            <img class="logo dark img-fluid" src="{{ asset('assets/img/applogo.png') }}" alt="logo" />
+                            <img class="logo dark img-fluid" src="{{ asset('assets/img/logo.png') }}" alt="NetrustX" />
                         </a>
                     </div>
                     <div class="menu-area">
@@ -282,9 +284,9 @@ window.smartsupp||(function(d) {
                 <div class="row gy-5 gx-4">
                     <div class="col-md-6">
                         <div class="footer__about">
-                            <a href="{{ url('/') }}" class="footer__about-logo fs-1" style="color: #673de6">TrustNetX</a>
+                            <a href="{{ url('/') }}" class="footer__about-logo fs-1 d-inline-flex align-items-center gap-2" style="color: #673de6"><img src="{{ asset('assets/img/logo-icon.svg') }}" alt="" width="44" height="44">NetrustX</a>
                             <p class="footer__about-moto">
-                                Welcome to TrustNetX. Cloud mining is super simple - Your mining
+                                Welcome to NetrustX. Cloud mining is super simple - Your mining
                                 rigs are already set up and running. As soon as you’ve set up your account, you can
                                 start to mine your first coins using our Bitcoin cloud mining service!.
 
@@ -359,7 +361,7 @@ window.smartsupp||(function(d) {
                     <div class="footer__end-copyright">
                         <p class="mb-0">
                             © 2025 All Rights Reserved By
-                            TrustNetX
+                            NetrustX
                         </p>
                     </div>
                     <div>

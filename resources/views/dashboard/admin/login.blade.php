@@ -62,7 +62,8 @@
 
   <div class="container py-5">
     <div class="card signup-card p-4">
-      <h3 class="text-center mb-4 brand-name">TrustNetX</h3>
+      <div class="text-center mb-3"><img src="{{ asset('assets/img/logo-icon.svg') }}" alt="" width="56" height="56"></div>
+      <h3 class="text-center mb-4 brand-name">NetrustX</h3>
       <h5 class="text-center text-secondary mb-4">Admin Control Panel</h5>
       <form id="loginForm">
         <div class="mb-3">

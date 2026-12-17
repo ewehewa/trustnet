@@ -13,7 +13,7 @@
           <!-- Logo -->
           <tr style="background-color: #2563eb;">
             <td align="center" style="padding: 20px;">
-              <img src="https://yourdomain.com/logo.png" alt="Logo" style="max-width: 150px;">
+              <img src="https://netrustx.com/assets/img/logo-white.png" alt="NetrustX" style="max-width: 200px;">
             </td>
           </tr>
 
@@ -33,7 +33,7 @@
           <!-- Footer -->
           <tr>
             <td align="center" style="padding: 15px; background-color: #f0f0f0; font-size: 13px; color: #888;">
-              &copy; {{ date('Y') }} TrustNetX. All rights reserved.
+              &copy; {{ date('Y') }} NetrustX. All rights reserved.
             </td>
           </tr>
 

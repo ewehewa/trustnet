@@ -8,7 +8,7 @@
             <h3 style="color: #34495e; margin-top: 0; margin-bottom: 15px;">Contact Information</h3>
             <ul style="list-style: none; padding: 0;">
                 <li style="margin-bottom: 10px;">
-                    <strong style="color: #3498db;">Email:</strong> <a href="mailto:support@trustnetx.com" style="color: #2980b9; text-decoration: none;">support@trustnetx.com</a>
+                    <strong style="color: #3498db;">Email:</strong> <a href="mailto:support@netrustx.com" style="color: #2980b9; text-decoration: none;">support@netrustx.com</a>
                 </li>
                 <li style="margin-bottom: 10px;">
                     <strong style="color: #3498db;">Address:</strong>

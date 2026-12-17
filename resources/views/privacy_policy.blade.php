@@ -3,7 +3,7 @@
     <section style="margin-bottom: 30px;">
         <h2 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-bottom: 20px;">Privacy Policy</h2>
         <p style="margin-bottom: 20px;">
-            Your privacy is of utmost importance to us. This Privacy Policy outlines how our website collects, uses, maintains, and discloses information collected from users of the <span style="font-weight: bold;">TrustnetX</span> website. This privacy policy applies to the Site and all products and services offered by <span style="font-weight: bold;">TrustnetX</span>.
+            Your privacy is of utmost importance to us. This Privacy Policy outlines how our website collects, uses, maintains, and discloses information collected from users of the <span style="font-weight: bold;">NetrustX</span> website. This privacy policy applies to the Site and all products and services offered by <span style="font-weight: bold;">NetrustX</span>.
         </p>
 
         <h3 style="color: #34495e; margin-top: 25px; margin-bottom: 15px;">1. Personal Identification Information</h3>
@@ -23,7 +23,7 @@
 
         <h3 style="color: #34495e; margin-top: 25px; margin-bottom: 15px;">4. How We Use Collected Information</h3>
         <p style="margin-bottom: 15px;">
-            <span style="font-weight: bold;">TrustnetX</span> may collect and use Users personal information for the following purposes:
+            <span style="font-weight: bold;">NetrustX</span> may collect and use Users personal information for the following purposes:
         </p>
         <ul style="list-style: disc; margin-left: 20px; margin-bottom: 15px;">
             <li style="margin-bottom: 5px;">
@@ -73,8 +73,8 @@
             If you have any questions about this Privacy Policy, the practices of this site, or your dealings with this site, please contact us at:
         </p>
         <p style="margin-bottom: 5px;">
-            <span style="font-weight: bold;">TrustnetX</span><br>
-            support@trustnetx.com
+            <span style="font-weight: bold;">NetrustX</span><br>
+            support@netrustx.com
         </p>
         <p style="font-size: 0.9em; color: #777;">
             This document was last updated on <span style="font-weight: bold;">July 2, 2025</span>.

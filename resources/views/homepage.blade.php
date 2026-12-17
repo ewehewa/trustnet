@@ -1,7 +1,7 @@
 <x-app>
     <!-- ===============>> Preloader start here <<================= -->
     <div class="preloader">
-        <img style="height: 50px;" src="{{ asset('assets/img/appicon.png') }}" alt="preloader icon" />
+        <img style="height: 64px; width: 64px;" src="{{ asset('assets/img/logo-icon.svg') }}" alt="NetrustX loading" />
     </div>
     <section class="banner banner--style1 hero-wrapper">
         <div class="container">
